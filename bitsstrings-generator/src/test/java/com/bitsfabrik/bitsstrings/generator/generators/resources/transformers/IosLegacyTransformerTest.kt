@@ -94,4 +94,14 @@ class IosLegacyTransformerTest {
 
         assertEquals("Plurals are not permitted with legacy strings generation", error.message)
     }
+
+    @Test
+    fun aCommentEndInASectionTitleCannotCloseTheSectionComment() {
+        val file = bitsStringFile(section("A */ B", singular("general_label_ok", "de" to "OK")))
+
+        assertContains(
+            transformer.processBitString(file).getValue("de"),
+            "\n/********** A * / B **********/\n",
+        )
+    }
 }

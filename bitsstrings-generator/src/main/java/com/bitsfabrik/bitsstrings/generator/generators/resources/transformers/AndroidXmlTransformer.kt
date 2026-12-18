@@ -22,8 +22,11 @@ internal class AndroidXmlTransformer : PerLanguageTransformer(
     }
 
     override fun sectionHeader(section: String): String {
-        return "\n\t<!-- SECTION: $section --> \n"
+        return "\n\t<!-- SECTION: ${section.toXmlCommentText()} --> \n"
     }
+
+    /** XML comments must not contain `--`, so every dash that is followed by another one gets a space. */
+    private fun String.toXmlCommentText(): String = replace(Regex("-(?=-)"), "- ")
 
     override fun transformTranslation(key: String, value: String): String {
         return "\t<string name=\"${formatKey(key)}\">${formatValue(value)}</string>\n"

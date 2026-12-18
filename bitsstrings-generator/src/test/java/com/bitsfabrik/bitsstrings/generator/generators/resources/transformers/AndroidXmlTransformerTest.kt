@@ -135,4 +135,16 @@ class AndroidXmlTransformerTest {
 
         assertFalse(transformer.processBitString(file).getValue("de").contains("<plurals"))
     }
+
+    @Test
+    fun dashSequencesInSectionTitlesCannotBreakTheXmlComment() {
+        val file = bitsStringFile(
+            section("Old -- deprecated --> x---", singular("general_label_ok", "de" to "OK")),
+        )
+
+        assertContains(
+            transformer.processBitString(file).getValue("de"),
+            "\t<!-- SECTION: Old - - deprecated - -> x- - - --> \n",
+        )
+    }
 }
