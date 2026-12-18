@@ -18,8 +18,11 @@ internal class IosLegacyTransformer : PerLanguageTransformer(IosValueFormatter, 
     }
 
     override fun sectionHeader(section: String): String {
-        return "\n/********** $section **********/\n"
+        return "\n/********** ${section.toBlockCommentText()} **********/\n"
     }
+
+    /** A comment terminator (star followed by slash) in the title would end the comment early, so it is split up. */
+    private fun String.toBlockCommentText(): String = replace("*/", "* /")
 
     override fun transformTranslation(key: String, value: String): String {
         return "\"${formatKey(key)}\" = \"${formatValue(value)}\";\n"

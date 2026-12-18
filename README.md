@@ -179,7 +179,7 @@ With `legacyGeneration = true`, it writes one `<lang>.lproj/<iosTableName>.strin
 
 | Syntax | Meaning |
 |---|---|
-| `[[Section]]` | Groups keys. Only for readability, it has no effect on the output |
+| `[[Section]]` | Groups keys. Any non-blank title without square brackets, e.g. `[[Login – Errors]]`. Only for readability, it has no effect on the output |
 | `[key_name]` | Defines a string. Each line below it is `<language> = <value>` |
 | `<zero>` … `<other>` | Plural blocks: `zero`, `one`, `two`, `few`, `many`, `other` |
 | `%d`, `%s`, `%f`, `%@` | Placeholders, rewritten per platform |

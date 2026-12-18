@@ -19,9 +19,8 @@ import java.io.IOException
 internal class IniParser(private val inputFile: File) {
 
     companion object {
-        private const val UPPER_CAMEL_CASE = "([A-Z][a-z0-9]+)((\\d)|([A-Z0-9][a-z0-9]*))*([A-Z])?"
-
-        private val sectionRegex = "^\\[\\[($UPPER_CAMEL_CASE)\\]\\]$".toRegex()
+        /** Any title that is not blank and has no square brackets, e.g. `[[Login – Error Messages]]`. */
+        private val sectionRegex = "^\\[\\[([^\\[\\]]*[^\\[\\]\\s][^\\[\\]]*)\\]\\]$".toRegex()
         private val stringRegex = "^\\[([^\\[\\]\\s]*)\\]$".toRegex()
         private val variationRegex = "<(zero|one|two|few|many|other)>".toRegex()
         private val translationRegex = "^([^=]+)=(.*)$".toRegex()
